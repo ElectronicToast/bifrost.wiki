@@ -9,6 +9,12 @@ Four pushbuttons and three status LEDs onboard permit physical user control. If 
 A socket for an HC-05 module is present, permitting serial communication and programming over Bluetooth. I2C connectors are provided for chaining multiple boards. A microSD card socket is also provided for storage of configuration settings, animations, etc.
 
 # Connector map
+
+| Reference | Function | Description |
+|---|---|---|
+| J1 | VIN | External power input screw terminal block. Connected to Arduino VIN. |
+| J2 | VLED | External LED power input screw terminal block |
+
 # Pin map
 
 | Arduino Pin | Function | Description |
