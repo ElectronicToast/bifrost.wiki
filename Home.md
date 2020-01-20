@@ -14,6 +14,19 @@ A socket for an HC-05 module is present, permitting serial communication and pro
 |---|---|---|
 | J1 | VIN | External power input screw terminal block. Connected to Arduino VIN. |
 | J2 | VLED | External LED power input screw terminal block |
+| J3 | LED1 | LED output 1 |
+| J4 | LED2 | LED output 2 |
+| J5 | LED3 | LED output 3 |
+| J6 | LED4 | LED output 4 |
+| J7 | Audio jack | Stereo 3.5mm TRS audio input |
+| J8 | Mic | Socket for Adafruit MAX4486 microphone module, 3V3 power |
+| J9 | I2C | I2C connector |
+| J10 | I2C | I2C connector |
+| J11 | HC-05 | Socket for HC-05 Bluetooth module for wireless serial programming |
+| J12 | microSD | microSD card socket |
+| J13 | AUX | Connector for alternate use of pushbutton and indicator LED GPIOs |
+
+Do not attempt to draw more than several amps through the LED output connector power pins.
 
 # Pin map
 
@@ -42,3 +55,7 @@ A socket for an HC-05 module is present, permitting serial communication and pro
 | A5 | SCL | I2C SCL, with 4.7k pullup |
 | A6 | LED2 | Indicator LED 2 |
 | A7 | LED3 | Indicator LED 3 |
+
+# Licensing
+
+This PCB design is released under the terms of the MIT License. The Ruddock House crest is 
