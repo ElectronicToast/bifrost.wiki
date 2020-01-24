@@ -1,6 +1,6 @@
 Bifrost is an WS2811 LED strip controller for Arduino Nano.
 
-# Description
+## Description
 
 Bifrost is an expansion board for the Arduino Nano v3.x for control of WS2811-based addressable RGB LED strips. Four LED outputs are provided for driving multiple strips; however, the RAM limitations of the ATmega328p must be kept in mind. A stereo audio jack and a socket for an Adafruit MAX4466 electret microphone are present for music visualization applications.
 
@@ -8,11 +8,11 @@ Four pushbuttons and three status LEDs onboard permit physical user control. If 
 
 A socket for an HC-05 module is present, permitting serial communication and programming over Bluetooth. I2C connectors are provided for chaining multiple boards. A microSD card socket is also provided for storage of configuration settings, animations, etc.
 
-# Application Notes
+## Application Notes
 
-In order to not disable USB-serial programming when the HC-05 interface is enabled, short the RX solder jumper (JP3) using a 100 ohm resistor.
+- __In order to not disable USB-serial programming when the HC-05 interface is enabled, short the RX solder jumper (JP3) using a 100 ohm resistor.__
 
-# Connector map
+## Connector Map
 
 | Reference | Function | Description |
 |---|---|---|
@@ -29,6 +29,11 @@ In order to not disable USB-serial programming when the HC-05 interface is enabl
 | J11 | HC-05 | Socket for HC-05 Bluetooth module for wireless serial programming |
 | J12 | microSD | microSD card socket |
 | J13 | AUX | Connector for alternate use of pushbutton and indicator LED GPIOs |
+
+## Jumper Map
+
+| Reference | Function | Description |
+|---|---|---|
 | JP1 | Power | Short to connect VLED to VIN. Do not use if VLED is 5V. |
 | JP2 | Reset | Short to connect reset to HC-05 state line |
 | JP3 | RX | Short to connect HC-05 TX to Arduino RX |
@@ -36,7 +41,7 @@ In order to not disable USB-serial programming when the HC-05 interface is enabl
 
 Do not attempt to draw more than several amps through the LED output connector power pins.
 
-# Pin map
+## Arduino Pin Map
 
 | Arduino Pin | Function | Description |
 |---|---|---|
