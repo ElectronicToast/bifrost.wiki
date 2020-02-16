@@ -71,4 +71,4 @@ Do not attempt to draw more than several amps through the LED output connector p
 
 # Licensing
 
-This PCB design is released under the terms of the MIT License. The Ruddock House crest is 
+This PCB design is released under the terms of the MIT License. The Ruddock House crest is copyright of Ruddock House, 2011-2020, and used with permission.
