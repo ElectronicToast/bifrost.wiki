@@ -8,8 +8,9 @@ Four pushbuttons and three status LEDs onboard permit physical user control. If 
 
 A socket for an HC-05 module is present, permitting serial communication and programming over Bluetooth. I2C connectors are provided for chaining multiple boards. A microSD card socket is also provided for storage of configuration settings, animations, etc.
 
-## Application Notes
+## Errata
 
+- __`ADC6` and `ADC7` cannot be used as digital pins on the Arduino Nano. Therefore, indicator LEDs `LED2` and `LED3` cannot be used.__
 - __In order to not disable USB-serial programming when the HC-05 interface is enabled, short the RX solder jumper (JP3) using a 100 ohm resistor.__
 
 ## Connector Map
