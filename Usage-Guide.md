@@ -1,5 +1,3 @@
-# Usage Guide
-
 ## Power
 1. Decide if you wish to power your LEDs through Bifröst. If so, connect one to four LED strips to the four LED output three-pin terminal blocks. Then connect external LED power to the VLED terminal.
    * PCB trace and copper limitations mean that Bifröst can likely handle only ~ 8-10 A total LED output current, and any more may destroy the board.
