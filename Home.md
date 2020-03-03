@@ -1,17 +1,43 @@
-Bifrost is an WS2811 LED strip controller for Arduino Nano.
+Bifröst is an WS2811 LED strip controller for Arduino Nano.
 
 ## Description
 
-Bifrost is an expansion board for the Arduino Nano v3.x for control of WS2811-based addressable RGB LED strips. Four LED outputs are provided for driving multiple strips; however, the RAM limitations of the ATmega328p must be kept in mind. A stereo audio jack and a socket for an Adafruit MAX4466 electret microphone are present for music visualization applications.
+Bifröst is an expansion board for the Arduino Nano v3.x for control of WS2811-based addressable RGB LED strips. Four LED outputs are provided for driving multiple strips; however, the RAM limitations of the ATmega328p must be kept in mind. A stereo audio jack and a socket for an Adafruit MAX4466 electret microphone are present for music visualization applications.
 
 Four pushbuttons and three status LEDs onboard permit physical user control. If different peripherals are desired, an auxiliary connection header is provided for adding off-board I/O.
 
 A socket for an HC-05 module is present, permitting serial communication and programming over Bluetooth. I2C connectors are provided for chaining multiple boards. A microSD card socket is also provided for storage of configuration settings, animations, etc.
 
+## Usage
+
+1. Decide if you wish to power your LEDs through Bifröst. If so, connect one to four LED strips to the four LED output three-pin terminal blocks. Then connect external LED power to the VLED terminal.
+   * PCB trace and copper limitations mean that Bifröst can likely handle only ~ 8-10 A total LED output current, and any more may destroy the board.
+   * Bifröst does not have reverse polarity protection - mind the polarity!
+   * WS2811-based LED strips are directional; be sure to connect each output data pin (the middle pin on the LED output terminals) to the input side of each LED strip.
+2. If not powering LEDs through Bifröst, supply external power to your LED strips, and connect the LED power ground to the Bifröst system ground (through the GND input on any of the LED output terminals, the VIN terminal, or the VLED terminal). Then connect one output data pin to each of your LED strips.
+3. Supply power to Bifröst
+   * Either apply 7-12 V through the VIN terminal, or
+   * If powering LEDs from 5 V, short jumper JP1 to connect VLED to the Arduino 5V bus
+   * A typical setup, using a computer power supply, utilizes the 5V rails to power the LED strips and the 12V rail to separately power Bifröst.
+4. Connect additional hardware if desired.
+   * If you wish to use audio input from an audio source with an aux (3.5mm) cable, connect 
+     * The input may be mono or stereo, but must be line level.
+   * If you wish to use ambient sound, connect an [Adafruit MAX4466 microphone module](https://www.adafruit.com/product/1063) to the microphone connector.
+   * A pair of I2C connectors is available for chaining boards together.
+   * If you wish to connect other hardware (e.g. off-board LEDs, rotary encoders), the pins on the AUX connector may be used.
+   * You may need to solder wires or 0.1" pins to the holes on the Bifröst PCB to attach additional hardware, depending on what is already on your board.
+4. Develop your firmware
+   * Refer to the Board Map page for documentation on connectors, jumpers, and pinout.
+   * An [Arduino-based HAL](https://github.com/ElectronicToast/heimdall) is available.
+   * [Example code](https://github.com/ElectronicToast/opi2020-rgb-leds) that uses the music analysis capabilities of the Arduino and the on-board audio hardware.
+5. Deploy your firmware
+   * See the Programming page for various methods on uploading the code to Bifröst.
+
 ## Errata
 
 - __`ADC6` and `ADC7` cannot be used as digital pins on the Arduino Nano. Therefore, indicator LEDs `LED2` and `LED3` cannot be used.__
 - __In order to not disable USB-serial programming when the HC-05 interface is enabled, short the RX solder jumper (JP3) using a 100 ohm resistor.__
+- If a button input pin is used for high-speed output (e.g. driving additional LED strips), the 0.1 uF debounce capacitor on the button line must be removed.
 
 ## Connector Map
 
